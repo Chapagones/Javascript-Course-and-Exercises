@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exercise 6</title>
+    </head>
+    <body>
+        <button onclick = "coinFlip('heads');">heads</button>
+        <button onclick = "coinFlip('tails');">tails</button>
+        <script>
+            let name = 'Thiago';
+            let hour = 14;
+            if(hour < 12 && hour >= 6){
+                console.log(`Good morning ${name}`);
+            } else if (hour < 18 && hour >= 12){
+                console.log(`Good afternoon ${name}`);
+            } else {
+                console.log(`Good night ${name}`);
+            }
+
+            let age = 31;
+            const isHoliday = true;
+            if(((age >= 0 && age <=6) || age >= 65) && !isHoliday){
+                conosle.log('Discounted ticket');
+            } else {
+                console.log('Full price ticket');
+            }
+
+            let score = JSON.parse(localStorage.getItem('score')) || {
+                wins: 0,
+                losses: 0
+            };
+            console.log(`Score: ${score.wins} Wins, ${score.losses} Losses`);
+
+            function coinFlip(guess){
+                let randomNumber = Math.random(); //0-0.9999
+                let result = '';
+                if(randomNumber < .5){
+                    console.log('coin flipped heads');
+                    result = 'heads';
+                }
+                else {
+                    console.log('coin flipped tails');
+                    result = 'tails';
+                }
+                if (guess === result){
+                    console.log('You guessed it!');
+                    score.wins += 1;
+                }
+                else{
+                    console.log('Bad luck!');
+                    score.losses += 1;
+                }
+                localStorage.setItem('score', JSON.stringify(score));
+                console.log(`Score: ${score.wins} Wins, ${score.losses} Losses`);
+        }
+
+        </script>
+    </body>
+</html>

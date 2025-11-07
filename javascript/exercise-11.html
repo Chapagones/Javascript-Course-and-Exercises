@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exercise 11</title>
+    </head>
+    <body>
+        <script>
+            const nums = [10, 20, 30];
+            nums[2] = 99;
+            console.log(nums);
+
+            function getLastValue(array){
+                return console.log(array[array.length-1]);
+            }
+
+            getLastValue(nums);
+            getLastValue([1,20,22,24,5]);
+            getLastValue(['hi','hello', 'good']);
+
+            function arraySwap(array){
+                let temp = array[array.length-1];
+                array[array.length-1] = array[0];
+                array[0] = temp;
+
+                return console.log(array);
+            }
+
+            arraySwap([1,20,22,24,5]);
+            arraySwap(['good','hello','hi']);
+
+            for(i=0; i<=10; i+=2){
+                console.log(i);
+            }
+
+            for(i=5; i>=0; i--){
+                console.log(i);
+            }
+
+            i=0;
+            while(i <= 10){
+                console.log(i);
+                i+=2;
+            }
+
+            i=5;
+            while(i >= 0){
+                console.log(i);
+                i--;
+            }
+
+            array = [1,2,3];
+            newArray = [];
+            for(i=0;i< array.length;i++){
+                newArray.push(array[i]+1);
+            }
+            console.log(newArray);
+
+            function addOne(array){
+                newArray = [];
+                for(i=0;i< array.length;i++){
+                    newArray.push(array[i]+1);
+                }
+                return console.log(newArray);
+            }
+
+            addOne([1,2,3]);
+            addOne([-2,-1,0,99]);
+
+            function addNum(array,num){
+                for(i=0;i<array.length;i++){
+                    array[i]= array[i] + num;
+                }
+                return console.log(array);
+            }
+            addNum([1,2,3],2);
+            addNum([1,2,3],3);
+            addNum([-2,-1,0,99],2);
+
+            function addArrays(array1, array2){
+                arrayTotal=[];
+                for(i=0;i<array.length;i++){
+                    arrayTotal[i]= array1[i] + array2[i];
+                }
+                return console.log(arrayTotal);
+            }
+
+            addArrays([1,1,2],[1,1,3]);
+            addArrays([1,2,3],[4,5,6]);
+
+            function countPositive(nums){
+                count = 0;
+                for(i=0;i<nums.length;i++){
+                    if(nums[i] > 0){
+                        count++;
+                    }
+                }
+                return console.log(count);
+            }
+
+            countPositive([1,-3,5]);
+            countPositive([-2,3,-5,7,10]);
+
+            function minMax(nums){
+                let min = null;
+                let max = null;
+                if(nums.length > 0){
+                    min = nums[0];
+                    max = nums[0];
+                }
+                
+                if(nums.length > 1){
+                    for(i=1;i<nums.length;i++){
+                        if(nums[i] < min){
+                            min = nums[i];
+                        }
+                        if(nums[i] > max){
+                            max = nums[i];
+                        }
+                    }
+                }
+                return console.log(`min: ${min}, max: ${max}`);
+            }
+
+            minMax([1, -3, 5]);
+            minMax([-2, 3, -5, 7, 10]);
+            minMax([]);
+            minMax([3]);
+
+            function countWords(words){
+                let counter = {};
+                for(i=0;i<words.length;i++){
+                    counter[words[i]] = counter[words[i]]+1 || 1;
+                }
+                return console.log(counter);
+            }
+
+            countWords(['apple','grape','apple','apple']);
+
+            arrayString = ['hello', 'world', 'search', 'good', 'search'];
+            let found = false;
+            for(i=0; i<arrayString.length; i++){
+                if(arrayString[i] === 'search'){
+                    console.log(i);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found){
+                console.log(-1);
+            }
+
+            function findIndex(array, word){
+                let found = false;
+                for(i=0; i<array.length; i++){
+                    if(array[i] === word){
+                        //console.log(i);
+                        found = true;
+                        return i;
+                    }
+                }
+                if (!found){
+                    //console.log(-1);
+                    return -1;
+                }
+            }
+            findIndex(['green', 'red', 'blue', 'red'], 'red');
+            findIndex(['green', 'red', 'blue', 'red'], 'yellow');
+
+            function removeEgg(foods){
+                count = 0;
+                let newFoods = foods.slice();
+                for(i=0;i<newFoods.length;i++){
+                    if(newFoods.reverse()[i] === 'egg'){
+                        newFoods.splice(i,1);
+                        i--;
+                        count++;
+                        if(count === 2){
+                            return console.log(newFoods);
+                        }
+                    }
+                }
+                return console.log(newFoods);
+            }
+            const foods = ['egg', 'apple', 'egg', 'egg', 'ham'];
+            removeEgg(foods);
+            console.log(foods);
+
+            for(i=1;i<=20;i++){
+                let output = '';
+                if(i % 3 === 0){
+                    output += 'Fizz';
+                }
+                if(i % 5 === 0){
+                    output += 'Buzz';
+                }
+                if(output === ''){
+                    output = i;
+                }
+                console.log(output);
+            }
+
+            function unique(array){
+                let uniqueArray = [];
+                for(j=0;j<array.length;j++){
+                    if(findIndex(array, array[j])+1 > uniqueArray.length){
+                        uniqueArray.push(array[j]);
+                    }
+                }
+                return console.log(uniqueArray);
+            }
+            unique(['green','red','blue','red']);
+            unique(['red','green', 'green', 'red'])
+        </script>
+    </body>
+</html>

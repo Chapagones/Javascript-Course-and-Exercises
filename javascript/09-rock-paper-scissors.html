@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rock Paper Scissors</title>
+    </head>
+    <body>
+        <p>Rock Paper Scissors</p>
+        <button onclick = "pickComputerMove('Rock')">Rock</button>
+        <button onclick = "pickComputerMove('Paper')">Paper</button>
+        <button onclick = "pickComputerMove('Scissors')">Scissors</button>
+        <p class = "js-result"></p>
+        <p class = "js-moves"></p>
+        <p class = "js-score"></p>
+        <button onclick = "
+        score.wins=0;
+        score.losses=0;
+        score.ties=0;
+        localStorage.removeItem('score');
+        updateScoreElement();
+        ">Reset Score</button>
+
+        <script>
+            let score = JSON.parse(localStorage.getItem('score')) || {
+                wins: 0,
+                losses: 0,
+                ties: 0
+            };
+
+            updateScoreElement();
+
+            function updateResultElement(resultText){
+                document.querySelector('.js-result').innerHTML = resultText;
+            }
+
+            function updateMovesElement(myMove, computerMove){
+                document.querySelector('.js-moves').innerHTML = `You ${myMove} - Computer ${computerMove}.`;
+            }
+
+            function updateScoreElement(){
+                document.querySelector('.js-score').innerHTML = `Score: ${score.wins} Wins, ${score.losses} Losses, ${score.ties} Ties`;
+            }
+
+            function pickComputerMove(myMove){
+                let randomNumber = Math.random();
+                let computerMove = '';
+
+                if(randomNumber < 0.33){
+                    computerMove = 'Rock';
+                } else if (randomNumber < 0.66){
+                    computerMove = 'Paper';
+                } else {
+                    computerMove = 'Scissors';
+                }
+
+                if(myMove === computerMove){
+                    score.ties += 1;
+                    updateResultElement(`It is a tie!`);
+                    updateMovesElement(myMove, computerMove);
+                } else if (
+                    (myMove === 'Rock' && computerMove === 'Scissors') ||
+                    (myMove === 'Paper' && computerMove === 'Rock') ||
+                    (myMove === 'Scissors' && computerMove === 'Paper')
+                ){
+                    score.wins += 1;
+                    updateResultElement(`You win!`);
+                    updateMovesElement(myMove, computerMove);
+                } else {
+                    score.losses += 1;
+                    updateResultElement(`I win!`);
+                    updateMovesElement(myMove, computerMove);
+                }
+            localStorage.setItem('score', JSON.stringify(score));
+            updateScoreElement();
+            }
+        </script>
+    </body>
+</html>

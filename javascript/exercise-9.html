@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exercise 9</title>
+    </head>
+    <body>
+        <button>9a</button>
+        <button class="js-9b">9b</button>
+
+        <p></p>
+        <button onclick="coinChoice('heads')">heads</button>
+        <button onclick="coinChoice('tails')">tails</button>
+        <p class="js-choice"></p>
+
+        <input placeholder="Name"; onkeydown="if(event.key === 'Enter'){displayName();}">
+        <button onclick="displayName();">Submit</button>
+        <p class="js-name-text"></p>
+        <script>
+            console.log(document.querySelector('button'));
+            document.querySelector('.js-9b').innerHTML = '9b done!';
+
+            function coinChoice(choice){
+                document.querySelector('.js-choice').innerHTML = `You chose: ${choice}`;
+            }
+
+            function displayName(){
+                let text = document.querySelector('input').value;
+                document.querySelector('.js-name-text').innerHTML = `Your name is: ${text}`;
+            }
+
+        </script>
+    </body>
+</html>
